@@ -76,14 +76,18 @@ form{display:flex;flex-direction:column;gap:14px}
 .note{margin:0;text-align:center;font-size:13px;color:#555755}
 .foot{margin:0;font-size:13px;color:#555755;text-align:center}
 .country-m{display:none}
-@media (max-width:900px){
+@media (min-width:1024px) and (max-width:1199px){
+  .gallery{flex-basis:49%;padding:28px}
+  .side{padding:40px 32px}
+}
+@media (max-width:1023px){
   .page{padding:0;gap:0;background:#fff}
   .card{flex-direction:column;border-radius:0;box-shadow:none}
-  .mbar{display:flex;align-items:center;height:64px;padding:0 20px;border-bottom:1px solid #ECECEF}
+  .mbar{display:flex;align-items:center;height:64px;padding:0 max(20px,calc((100% - 600px)/2));border-bottom:1px solid #ECECEF}
   .mbar img{width:150px;height:auto}
-  .gallery{flex:none;padding:20px 20px 4px;gap:12px;border-right:0}
+  .gallery{flex:none;padding:20px max(20px,calc((100% - 600px)/2)) 4px;gap:12px;border-right:0}
   .eyebrow,.count{font-size:12px}
-  .main{border-radius:18px}
+  .main{border-radius:18px;width:min(100%,max(300px,72vh));margin:0 auto}
   .mnav{width:40px;height:40px}
   .tag{left:14px;bottom:14px;gap:8px;padding:7px 14px 7px 10px}
   .tag i{width:8px;height:8px}.tag span{font-size:11px}
@@ -92,7 +96,7 @@ form{display:flex;flex-direction:column;gap:14px}
   .arrow{display:none}
   .track{margin:0 -20px;padding:2px 20px 16px;scroll-padding:0 20px}
   .thumb{width:72px;height:72px;border-radius:12px}
-  .side{padding:24px 20px}
+  .side{padding:24px max(20px,calc((100% - 600px)/2))}
   .side .logo{display:none}
   h1{font-size:28px;line-height:1.2}
   .rule{width:48px;margin:14px 0 12px}
@@ -112,6 +116,11 @@ form{display:flex;flex-direction:column;gap:14px}
   .terms{margin-top:6px}
   .terms input{width:20px;height:20px;margin:0}
   .foot{padding:18px 20px 28px;font-size:12px;background:#F5F5F7;width:100%}
+}
+@media (max-width:480px){
+  .prod{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px 12px}
+  .prod img{grid-row:1/3;align-self:start}
+  .pright{flex-direction:row;align-items:center;gap:10px}
 }
 @media (prefers-reduced-motion:reduce){.track{scroll-behavior:auto}.main img{transition:none}}
 </style>
