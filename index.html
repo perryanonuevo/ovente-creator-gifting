@@ -12,28 +12,51 @@
 body{margin:0;background:#F5F5F7;color:#181A18;font-family:'Avenir Next',Avenir,Montserrat,'Helvetica Neue',Arial,sans-serif}
 a{color:#A62A2B}a:hover{color:#7F1F20}
 input::placeholder{color:#767876}
+button{font:inherit}
+:focus-visible{outline:2px solid #A62A2B;outline-offset:2px}
 .page{min-height:100vh;padding:56px 24px 48px;display:flex;flex-direction:column;align-items:center;gap:28px}
 .card{width:100%;max-width:1200px;display:flex;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(24,26,24,.08),0 2px 6px rgba(24,26,24,.05)}
-.photo{position:relative;flex:0 0 53.3%;min-height:900px;background:#E9E9EC}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.tag{position:absolute;left:40px;bottom:40px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.88);border-radius:999px;padding:10px 18px 10px 12px}
-.tag i{width:10px;height:10px;border-radius:50%;background:#A62A2B}
-.tag span{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-.side{flex:1;min-width:0;padding:48px 56px;display:flex;flex-direction:column}
 .mbar{display:none}
+.gallery{flex:0 0 53.3%;min-width:0;padding:32px;display:flex;flex-direction:column;gap:16px;background:#FAFAFB;border-right:1px solid #ECECEF}
+.ghead{display:flex;justify-content:space-between;align-items:baseline}
+.eyebrow{margin:0;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#A62A2B}
+.count{margin:0;font-size:13px;color:#555755}
+.main{position:relative;width:100%;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#EFEFF2}
+.main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .2s ease}
+.main img.fade{opacity:0}
+.mnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(24,26,24,.12)}
+.mnav:hover{background:#fff}
+.mnav.prev{left:14px}.mnav.next{right:14px}
+.tag{position:absolute;left:20px;bottom:20px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.92);border-radius:999px;padding:9px 16px 9px 12px}
+.tag i{width:9px;height:9px;border-radius:50%;background:#A62A2B}
+.tag span{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.hint{margin:0;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.hint small{font-size:inherit;font-weight:400;color:#555755}
+.hint .m{display:none}
+.strip{display:flex;align-items:center;gap:8px}
+.arrow{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid #C7C7CC;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.arrow:disabled{opacity:.35;cursor:default}
+.track{flex:1;min-width:0;display:flex;gap:10px;overflow-x:auto;scroll-behavior:smooth;scroll-snap-type:x mandatory;padding:4px 2px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.thumb{position:relative;width:88px;height:88px;flex:none;border-radius:14px;overflow:hidden;padding:0;border:1px solid #DCDCDF;background:#EFEFF2;cursor:pointer;scroll-snap-align:start}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb .n{position:absolute;left:4px;top:4px;min-width:20px;padding:1px 5px;border-radius:999px;background:rgba(24,26,24,.72);color:#fff;font-size:10px;font-weight:700;line-height:16px}
+.thumb[aria-pressed="true"]{border:2px solid #A62A2B}
+.thumb[aria-pressed="true"] .n{background:#A62A2B}
+.side{flex:1;min-width:0;padding:48px 56px;display:flex;flex-direction:column}
 .logo{width:260px;height:auto;margin-bottom:28px}
-.eyebrow{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#A62A2B}
 h1{margin:0;font-size:36px;line-height:1.15;font-weight:700}
 .rule{width:56px;height:3px;background:#A62A2B;margin:16px 0 14px}
 .lead{margin:0 0 22px;font-size:16px;line-height:1.5;color:#555755}
 .prod{display:flex;align-items:center;gap:16px;background:#F5F5F7;border-radius:16px;padding:14px 18px 14px 14px;margin-bottom:26px}
 .prod img{width:76px;height:76px;border-radius:12px;object-fit:cover;flex:none}
 .prod .info{flex:1;min-width:0}
-.pname{margin:0;font-size:17px;font-weight:700}
-.psub{margin:2px 0 0;font-size:14px;color:#555755}
+.pick{margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#555755}
+.pname{margin:2px 0 0;font-size:17px;font-weight:700}
 .pright{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .free{font-size:17px;font-weight:700;color:#A62A2B}
 .pill{font-size:12px;font-weight:600;background:#fff;border:1px solid #DCDCDF;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.step2{margin:0 0 6px}
 h2{margin:0 0 14px;font-size:18px;font-weight:700}
 form{display:flex;flex-direction:column;gap:14px}
 .row{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -48,32 +71,36 @@ form{display:flex;flex-direction:column;gap:14px}
 .f input:disabled{border-color:#DCDCDF;background:#F5F5F7;color:#555755}
 .terms{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.45;margin-top:4px}
 .terms input{width:18px;height:18px;margin:1px 0 0;accent-color:#A62A2B;flex:none}
-.btn{height:54px;margin-top:6px;border:0;border-radius:999px;background:#A62A2B;color:#fff;font:inherit;font-size:16px;font-weight:700;letter-spacing:.04em;cursor:pointer}
+.btn{height:54px;margin-top:6px;border:0;border-radius:999px;background:#A62A2B;color:#fff;font-size:16px;font-weight:700;letter-spacing:.04em;cursor:pointer}
 .btn:hover{background:#8F2324}
 .note{margin:0;text-align:center;font-size:13px;color:#555755}
 .foot{margin:0;font-size:13px;color:#555755;text-align:center}
 .country-m{display:none}
-
 @media (max-width:900px){
   .page{padding:0;gap:0;background:#fff}
-  .card{flex-direction:column;border-radius:0;box-shadow:none;max-width:none}
+  .card{flex-direction:column;border-radius:0;box-shadow:none}
   .mbar{display:flex;align-items:center;height:64px;padding:0 20px;border-bottom:1px solid #ECECEF}
   .mbar img{width:150px;height:auto}
-  .photo{flex:none;min-height:0;height:240px}
-  .photo img{object-position:50% 12%}
-  .tag{left:16px;bottom:16px;gap:8px;padding:7px 14px 7px 10px}
-  .tag i{width:8px;height:8px}
-  .tag span{font-size:11px}
-  .side{padding:28px 20px 24px}
+  .gallery{flex:none;padding:20px 20px 4px;gap:12px;border-right:0}
+  .eyebrow,.count{font-size:12px}
+  .main{border-radius:18px}
+  .mnav{width:40px;height:40px}
+  .tag{left:14px;bottom:14px;gap:8px;padding:7px 14px 7px 10px}
+  .tag i{width:8px;height:8px}.tag span{font-size:11px}
+  .hint{font-size:13px;margin-top:4px}
+  .hint .d{display:none}.hint .m{display:inline}
+  .arrow{display:none}
+  .track{margin:0 -20px;padding:2px 20px 16px;scroll-padding:0 20px}
+  .thumb{width:72px;height:72px;border-radius:12px}
+  .side{padding:24px 20px}
   .side .logo{display:none}
-  .eyebrow{font-size:12px;margin-bottom:8px}
   h1{font-size:28px;line-height:1.2}
   .rule{width:48px;margin:14px 0 12px}
   .lead{font-size:15px;margin-bottom:20px}
-  .prod{gap:12px;border-radius:14px;padding:12px 14px 12px 12px;margin-bottom:24px;align-items:center}
+  .prod{gap:12px;border-radius:14px;padding:12px 14px 12px 12px;margin-bottom:24px}
   .prod img{width:64px;height:64px;border-radius:10px}
+  .pick{font-size:11px}
   .pname,.free{font-size:15px}
-  .psub{font-size:13px}
   h2{font-size:17px;margin-bottom:12px}
   form,.row{gap:12px}
   .row,.row.addr{grid-template-columns:minmax(0,1fr)}
@@ -86,54 +113,74 @@ form{display:flex;flex-direction:column;gap:14px}
   .terms input{width:20px;height:20px;margin:0}
   .foot{padding:18px 20px 28px;font-size:12px;background:#F5F5F7;width:100%}
 }
+@media (prefers-reduced-motion:reduce){.track{scroll-behavior:auto}.main img{transition:none}}
 </style>
 </head>
 <body>
 <div class="page">
 <div class="card">
   <div class="mbar"><img src="assets/ovente-logo-black.png" alt="OVENTE, Defining Housewares"></div>
-  <div class="photo">
-    <img src="assets/kettle-lifestyle.jpg" alt="OVENTE glass electric kettle boiling water on a marble kitchen counter beside tea and honey">
-    <div class="tag"><i></i><span>Creator program · Batch 01</span></div>
-  </div>
+
+  <section class="gallery" aria-label="Choose your gift">
+    <div class="ghead">
+      <p class="eyebrow">Step 1 · Choose your gift</p>
+      <p class="count" aria-live="polite"><span id="count">01</span> of 7</p>
+    </div>
+    <div class="main" id="mainWrap">
+      <img id="mainImg" src="assets/gifts/FDM2201BR-main.jpg" alt="2L Electric Deep Fryer (FDM2201BR)">
+      <button type="button" class="mnav prev" id="mPrev" aria-label="Previous gift"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#181A18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button type="button" class="mnav next" id="mNext" aria-label="Next gift"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#181A18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+      <div class="tag"><i></i><span>Creator program · Batch 01</span></div>
+    </div>
+    <p class="hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A62A2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/></svg><span class="d">Click a gift below to choose it <small>· 7 options, pick 1</small></span><span class="m">Tap a gift to choose it <small>· swipe for more</small></span></p>
+    <div class="strip">
+      <button type="button" class="arrow" id="sPrev" aria-label="Scroll gifts left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#181A18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="track" id="track" role="group" aria-label="Gift options"></div>
+      <button type="button" class="arrow" id="sNext" aria-label="Scroll gifts right"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#181A18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+  </section>
+
   <div class="side">
     <img class="logo" src="assets/ovente-logo-black.png" alt="OVENTE, Defining Housewares">
-    <p class="eyebrow">Hi Jordan,</p>
+    <p class="eyebrow" style="margin-bottom:10px">Hi Jordan,</p>
     <h1>Your gift is ready.</h1>
     <div class="rule"></div>
-    <p class="lead">Thanks for creating with OVENTE. Confirm your US address below and we'll ship your gift free.</p>
+    <p class="lead">Thanks for creating with OVENTE. Pick one gift, confirm your US address and we'll ship it free.</p>
 
     <div class="prod">
-      <img src="assets/kettle-thumb.jpg" alt="KG911S glass electric kettle">
+      <img id="pThumb" src="assets/gifts/FDM2201BR-thumb.jpg" alt="">
       <div class="info">
-        <p class="pname">Glass Electric Kettle</p>
-        <p class="psub">KG911S · New version</p>
+        <p class="pick">Your pick · SKU <span id="pSku">FDM2201BR</span></p>
+        <p class="pname" id="pName">2L Electric Deep Fryer</p>
       </div>
       <div class="pright"><span class="free">Free</span><span class="pill">1 per creator</span></div>
     </div>
 
+    <p class="eyebrow step2">Step 2 · Shipping details</p>
     <h2>Where should we send it?</h2>
-    <form onsubmit="return false">
+    <!-- NOT CONNECTED YET: IT will wire this form to the order system / team dashboard.
+         The chosen gift's SKU is kept in the hidden "gift_sku" field. -->
+    <form id="claimForm" novalidate>
+      <input type="hidden" name="gift_sku" id="giftSku" value="FDM2201BR">
       <div class="row">
-        <div class="f"><label for="fn">Full name</label><input class="pre" id="fn" type="text" value="Jordan Lee" autocomplete="name"></div>
-        <div class="f"><label for="em">Email</label><input class="pre" id="em" type="email" value="jordan@example.com" autocomplete="email"></div>
+        <div class="f"><label for="fn">Full name</label><input class="pre" id="fn" name="full_name" type="text" value="Jordan Lee" autocomplete="name"></div>
+        <div class="f"><label for="em">Email</label><input class="pre" id="em" name="email" type="email" value="jordan@example.com" autocomplete="email"></div>
       </div>
       <div class="row">
-        <div class="f"><label for="ph">Phone</label><input id="ph" type="tel" placeholder="(555) 123-4567" autocomplete="tel"></div>
+        <div class="f"><label for="ph">Phone</label><input id="ph" name="phone" type="tel" placeholder="(555) 123-4567" autocomplete="tel"></div>
         <div class="f country-d"><label for="co">Country</label><input id="co" type="text" value="United States" disabled></div>
       </div>
       <div class="row addr">
-        <div class="f"><label for="a1">Street address</label><input id="a1" type="text" placeholder="123 Main Street" autocomplete="address-line1"></div>
-        <div class="f"><label for="a2">Apt <small>(optional)</small></label><input id="a2" type="text" placeholder="Apt 4B" autocomplete="address-line2"></div>
+        <div class="f"><label for="a1">Street address</label><input id="a1" name="address1" type="text" placeholder="123 Main Street" autocomplete="address-line1"></div>
+        <div class="f"><label for="a2">Apt <small>(optional)</small></label><input id="a2" name="address2" type="text" placeholder="Apt 4B" autocomplete="address-line2"></div>
       </div>
       <div class="row three">
-        <div class="f"><label for="ci">City</label><input id="ci" type="text" placeholder="Austin" autocomplete="address-level2"></div>
-        <div class="f"><label for="st">State</label><select id="st"><option>Select state</option></select></div>
-        <div class="f"><label for="zp">ZIP code</label><input id="zp" type="text" inputmode="numeric" placeholder="78701" autocomplete="postal-code"></div>
+        <div class="f"><label for="ci">City</label><input id="ci" name="city" type="text" placeholder="Austin" autocomplete="address-level2"></div>
+        <div class="f"><label for="st">State</label><select id="st" name="state"><option>Select state</option></select></div>
+        <div class="f"><label for="zp">ZIP code</label><input id="zp" name="zip" type="text" inputmode="numeric" placeholder="78701" autocomplete="postal-code"></div>
       </div>
       <div class="f country-m"><label for="co2">Country</label><input id="co2" type="text" value="United States" disabled></div>
-
-      <label class="terms"><input type="checkbox"><span>I agree to the <a href="#terms">OVENTE creator gifting terms</a>.</span></label>
+      <label class="terms"><input type="checkbox" name="terms"><span>I agree to the <a href="#terms">OVENTE creator gifting terms</a>.</span></label>
       <button class="btn" type="button">Send me my gift</button>
       <p class="note">One gift per creator. Ships within the US only.</p>
     </form>
@@ -141,5 +188,69 @@ form{display:flex;flex-direction:column;gap:14px}
 </div>
 <p class="foot">Questions? Contact [SUPPORT EMAIL] · © OVENTE</p>
 </div>
+
+<script>
+(function(){
+  var GIFTS=[
+    {name:'2L Electric Deep Fryer',sku:'FDM2201BR'},
+    {name:'Panini Press Grill',sku:'GP0401B'},
+    {name:'1.8L Glass Electric Kettle',sku:'KG71S'},
+    {name:'Temperature Control Glass Kettle',sku:'KG6610S'},
+    {name:'12-Cup Drip Coffee Maker',sku:'CM412B'},
+    {name:'3-Station Slow Cooker & Buffet Server',sku:'SLO315CBR'},
+    {name:'3.7 Qt Oval Slow Cooker',sku:'SLO35ACO'}
+  ];
+  var $=function(id){return document.getElementById(id)};
+  var track=$('track'),main=$('mainImg'),sPrev=$('sPrev'),sNext=$('sNext');
+  var sel=0,thumbs=[];
+  function pad(n){return (n<10?'0':'')+n}
+  GIFTS.forEach(function(g,i){
+    var b=document.createElement('button');
+    b.type='button';b.className='thumb';
+    b.setAttribute('aria-label','Gift '+(i+1)+': '+g.name);
+    b.setAttribute('aria-pressed',i===0?'true':'false');
+    var img=document.createElement('img');img.src='assets/gifts/'+g.sku+'-thumb.jpg';img.alt='';
+    var n=document.createElement('span');n.className='n';n.textContent=pad(i+1);
+    b.appendChild(img);b.appendChild(n);
+    b.addEventListener('click',function(){select(i)});
+    track.appendChild(b);thumbs.push(b);
+    new Image().src='assets/gifts/'+g.sku+'-main.jpg';
+  });
+  function select(i){
+    i=(i+GIFTS.length)%GIFTS.length;
+    if(i===sel)return;
+    sel=i;var g=GIFTS[i];
+    main.classList.add('fade');
+    setTimeout(function(){main.src='assets/gifts/'+g.sku+'-main.jpg';main.alt=g.name+' ('+g.sku+')';main.classList.remove('fade')},120);
+    thumbs.forEach(function(t,k){t.setAttribute('aria-pressed',k===i?'true':'false')});
+    $('count').textContent=pad(i+1);
+    $('pThumb').src='assets/gifts/'+g.sku+'-thumb.jpg';
+    $('pName').textContent=g.name;
+    $('pSku').textContent=g.sku;
+    $('giftSku').value=g.sku;
+    var t=thumbs[i],tl=t.offsetLeft-track.offsetLeft,tr=tl+t.offsetWidth;
+    if(tl<track.scrollLeft||tr>track.scrollLeft+track.clientWidth){track.scrollLeft=tl-(track.clientWidth-t.offsetWidth)/2}
+  }
+  function step(){return (thumbs[0].offsetWidth+10)*2}
+  sPrev.addEventListener('click',function(){track.scrollBy({left:-step()})});
+  sNext.addEventListener('click',function(){track.scrollBy({left:step()})});
+  function arrows(){
+    sPrev.disabled=track.scrollLeft<=2;
+    sNext.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-2;
+  }
+  track.addEventListener('scroll',arrows);window.addEventListener('resize',arrows);arrows();
+  $('mPrev').addEventListener('click',function(){select(sel-1)});
+  $('mNext').addEventListener('click',function(){select(sel+1)});
+  track.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();select(sel+(e.key==='ArrowRight'?1:-1));thumbs[sel].focus()}
+  });
+  var x0=null,wrap=$('mainWrap');
+  wrap.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  wrap.addEventListener('touchend',function(e){
+    if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;
+    if(Math.abs(dx)>40)select(sel+(dx<0?1:-1));
+  },{passive:true});
+})();
+</script>
 </body>
 </html>
